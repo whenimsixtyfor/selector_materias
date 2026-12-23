@@ -27,17 +27,24 @@ export class SelectorMateriaComponent {
  
 
 
-  materiaSeleccionada = signal(0);
+  materiaSeleccionada = signal<materia>(this.materia[0]);
 
   comisionSeleccionada = linkedSignal(() =>
-    this.materia[this.materiaSeleccionada()]?.comisiones[0] ?? ''
+    this.materiaSeleccionada().comisiones[0] ?? ''
   );
   inscriptas = signal<materia[]>([]);
   totalCreditos = computed(() =>
     this.inscriptas().reduce((total, materia) => total + materia.creditos, 0)
   );
 
-  class inscribir() {
-    
+  inscribir() {
+ const seleccion= this.materiaSeleccionada();
+
+ if(!seleccion) return;
+ this.inscriptas.update(actuales=> [
+  ...actuales,
+  seleccion]
+ );
   }
+     
 }

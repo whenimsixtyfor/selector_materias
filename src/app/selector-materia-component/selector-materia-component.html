@@ -1,0 +1,21 @@
+<section>
+    <form>
+        <label for="materia">Materias</label>
+        <select id="materia" [value]="materiaSeleccionada().nombre">
+            @for (i of materia; track i.nombre) {
+                <option [value]="i.nombre">
+                    {{i.nombre}} - {{i.creditos}} créditos
+                </option>
+            }
+        </select>
+
+        <label for="comision">Comisiones</label>
+        <select id="comision" [value]="comisionSeleccionada()">
+            @for (c of materiaSeleccionada().comisiones; track c) {
+                <option [value]="c">{{c}}</option>
+            }
+        </select>
+
+        <button type="button" (click)="inscribir()">Inscribir</button>
+    </form>
+</section>
